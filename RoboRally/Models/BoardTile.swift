@@ -1,5 +1,3 @@
-import Foundation
-
 struct BoardCoordinate: Hashable {
     let x: Int
     let y: Int
@@ -26,23 +24,5 @@ struct GameBoard {
 
     func isValid(coordinate: BoardCoordinate) -> Bool {
         (0..<columns).contains(coordinate.x) && (0..<rows).contains(coordinate.y)
-    }
-}
-
-enum BoardTileType {
-    case floor
-    case wall
-    case checkpoint
-}
-
-struct BoardTile {
-    let coordinate: BoardCoordinate
-    let type: BoardTileType
-    let variant: Int?
-
-    init(coordinate: BoardCoordinate, type: BoardTileType, variant: Int? = nil) {
-        self.coordinate = coordinate
-        self.type = type
-        self.variant = variant
     }
 }

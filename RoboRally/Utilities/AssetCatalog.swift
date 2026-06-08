@@ -2,36 +2,6 @@ import SpriteKit
 import UIKit
 
 enum AssetCatalog {
-    static func texture(for tile: BoardTile, size: CGSize) -> SKTexture {
-        switch tile.type {
-        case .floor:
-            if let texture = openFloorTexture(variant: tile.variant ?? 0) {
-                return texture
-            }
-
-            return filledTexture(
-                size: size,
-                fill: UIColor(red: 0.45, green: 0.48, blue: 0.52, alpha: 1),
-                border: UIColor(red: 0.27, green: 0.29, blue: 0.33, alpha: 1),
-                cornerRadius: 8
-            )
-        case .wall:
-            return filledTexture(
-                size: size,
-                fill: UIColor(red: 0.22, green: 0.24, blue: 0.28, alpha: 1),
-                border: UIColor(red: 0.11, green: 0.12, blue: 0.15, alpha: 1),
-                cornerRadius: 8
-            )
-        case .checkpoint:
-            return filledTexture(
-                size: size,
-                fill: UIColor(red: 0.23, green: 0.67, blue: 0.34, alpha: 1),
-                border: UIColor(red: 0.15, green: 0.38, blue: 0.2, alpha: 1),
-                cornerRadius: 8
-            )
-        }
-    }
-
     static func robotTexture(size: CGSize) -> SKTexture {
         filledTexture(
             size: size,
@@ -105,30 +75,6 @@ enum AssetCatalog {
                 : UIColor(red: 0.18, green: 0.2, blue: 0.23, alpha: 1),
             cornerRadius: min(size.width, size.height) * 0.25
         )
-    }
-
-    private static func openFloorTexture(variant: Int) -> SKTexture? {
-        guard let image = UIImage(named: "Open Floor"), let cgImage = image.cgImage else {
-            return nil
-        }
-
-        let columns = 6
-        let rows = 4
-        let normalizedVariant = ((variant % columns) + columns) % columns
-        let tileWidth = cgImage.width / columns
-        let tileHeight = cgImage.height / rows
-        let cropRect = CGRect(
-            x: normalizedVariant * tileWidth,
-            y: 0,
-            width: tileWidth,
-            height: tileHeight
-        )
-
-        guard let tileImage = cgImage.cropping(to: cropRect) else {
-            return nil
-        }
-
-        return SKTexture(cgImage: tileImage)
     }
 
     private static func filledTexture(size: CGSize, fill: UIColor, border: UIColor, cornerRadius: CGFloat) -> SKTexture {

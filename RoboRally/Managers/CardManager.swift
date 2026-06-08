@@ -4,8 +4,6 @@ import SpriteKit
 final class CardManager {
     struct DragState {
         let cardID: UUID
-        let sourceRegister: Int?
-        let sourcePosition: CGPoint
         let touchOffset: CGPoint
     }
 
@@ -39,23 +37,10 @@ final class CardManager {
         }.first
     }
 
-    func unassignedCards() -> [Card] {
-        handOrder.compactMap { id in
-            guard let card = hand.first(where: { $0.id == id }), card.assignedRegister == nil else {
-                return nil
-            }
-            return card
-        }
-    }
-
     func orderedCards() -> [Card] {
         handOrder.compactMap { id in
             hand.first(where: { $0.id == id })
         }
-    }
-
-    func card(for id: UUID) -> Card? {
-        hand.first { $0.id == id }
     }
 
     func node(for id: UUID) -> CardNode? {
@@ -68,18 +53,9 @@ final class CardManager {
         cardNodes[cardID]?.card = hand[index]
     }
 
-    func resetAssignments() {
-        for index in hand.indices {
-            hand[index].assignedRegister = nil
-            cardNodes[hand[index].id]?.card = hand[index]
-        }
-    }
-
     func beginDragging(cardNode: CardNode, touchLocation: CGPoint) {
         draggingState = DragState(
             cardID: cardNode.card.id,
-            sourceRegister: cardNode.card.assignedRegister,
-            sourcePosition: cardNode.position,
             touchOffset: CGPoint(x: touchLocation.x - cardNode.position.x, y: touchLocation.y - cardNode.position.y)
         )
         cardNode.setVisualState(.dragging)
@@ -97,13 +73,6 @@ final class CardManager {
     func endDragging() -> DragState? {
         defer { draggingState = nil }
         return draggingState
-    }
-
-    func restoreDraggedCardPosition() {
-        guard let draggingState, let cardNode = cardNodes[draggingState.cardID] else { return }
-        cardNode.position = draggingState.sourcePosition
-        cardNode.setVisualState(cardNode.card.assignedRegister == nil ? .available : .assigned)
-        cardNode.zPosition = 0
     }
 
     func syncNodeStates() {
