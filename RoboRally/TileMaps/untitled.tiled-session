@@ -1,0 +1,27 @@
+{
+    "activeFile": "",
+    "expandedProjectPaths": [
+    ],
+    "fileStates": {
+        "Map01.tmx": {
+            "scale": 0.28,
+            "selectedLayer": 2,
+            "viewCenter": {
+                "x": 1785.7142857142856,
+                "y": 1823.2142857142856
+            }
+        }
+    },
+    "map.height": 12,
+    "map.lastUsedFormat": "tmx",
+    "map.layerDataFormat": "4",
+    "map.tileHeight": 300,
+    "map.tileWidth": 300,
+    "map.width": 12,
+    "openFiles": [
+    ],
+    "project": "untitled.tiled-project",
+    "recentFiles": [
+        "Map01.tmx"
+    ]
+}

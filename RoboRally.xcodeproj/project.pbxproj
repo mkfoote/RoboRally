@@ -6,8 +6,65 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		345C147A2FD62EF600673071 /* SKTiled in Frameworks */ = {isa = PBXBuildFile; productRef = 345C14792FD62EF600673071 /* SKTiled */; };
+		345C14E92FD634DD00673071 /* TileMaps in Resources */ = {isa = PBXBuildFile; fileRef = 345C14E82FD634DD00673071 /* TileMaps */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		345C12F42FD510F900673071 /* RoboRally.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RoboRally.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		345C147C2FD6330E00673071 /* Conveyers.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Conveyers.png; sourceTree = "<group>"; };
+		345C147D2FD6330E00673071 /* Conveyers.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = Conveyers.tsx; sourceTree = "<group>"; };
+		345C147E2FD6330E00673071 /* Crushers & Flamers.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Crushers & Flamers.png"; sourceTree = "<group>"; };
+		345C147F2FD6330E00673071 /* Crushers & Flamers.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Crushers & Flamers.tsx"; sourceTree = "<group>"; };
+		345C14802FD6330E00673071 /* Floor Elements.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Floor Elements.png"; sourceTree = "<group>"; };
+		345C14812FD6330E00673071 /* Floor Elements.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Floor Elements.tsx"; sourceTree = "<group>"; };
+		345C14822FD6330E00673071 /* Fog.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Fog.png; sourceTree = "<group>"; };
+		345C14832FD6330E00673071 /* Fog.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = Fog.tsx; sourceTree = "<group>"; };
+		345C14842FD6330E00673071 /* Gears.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Gears.png; sourceTree = "<group>"; };
+		345C14852FD6330E00673071 /* Gears.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = Gears.tsx; sourceTree = "<group>"; };
+		345C14862FD6330E00673071 /* ice.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ice.png; sourceTree = "<group>"; };
+		345C14872FD6330E00673071 /* ice.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = ice.tsx; sourceTree = "<group>"; };
+		345C14882FD6330E00673071 /* Lasers & Guns.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Lasers & Guns.png"; sourceTree = "<group>"; };
+		345C14892FD6330E00673071 /* Lasers & Guns.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Lasers & Guns.tsx"; sourceTree = "<group>"; };
+		345C148A2FD6330E00673071 /* Ledges.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Ledges.png; sourceTree = "<group>"; };
+		345C148B2FD6330E00673071 /* Ledges.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = Ledges.tsx; sourceTree = "<group>"; };
+		345C148C2FD6330E00673071 /* Magnets & Mirrors.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Magnets & Mirrors.png"; sourceTree = "<group>"; };
+		345C148D2FD6330E00673071 /* Magnets & Mirrors.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Magnets & Mirrors.tsx"; sourceTree = "<group>"; };
+		345C148E2FD6330E00673071 /* Molten Metal.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Molten Metal.png"; sourceTree = "<group>"; };
+		345C148F2FD6330E00673071 /* Molten Metal.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Molten Metal.tsx"; sourceTree = "<group>"; };
+		345C14902FD6330E00673071 /* Oil & Goo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Oil & Goo.png"; sourceTree = "<group>"; };
+		345C14912FD6330E00673071 /* Oil & Goo.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Oil & Goo.tsx"; sourceTree = "<group>"; };
+		345C14922FD6330E00673071 /* Open Floor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Open Floor.png"; sourceTree = "<group>"; };
+		345C14932FD6330E00673071 /* Open Floor.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Open Floor.tsx"; sourceTree = "<group>"; };
+		345C14942FD6330E00673071 /* Padded Walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Padded Walls.png"; sourceTree = "<group>"; };
+		345C14952FD6330E00673071 /* Padded Walls.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Padded Walls.tsx"; sourceTree = "<group>"; };
+		345C14962FD6330E00673071 /* Pistons.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Pistons.png; sourceTree = "<group>"; };
+		345C14972FD6330E00673071 /* Pistons.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = Pistons.tsx; sourceTree = "<group>"; };
+		345C14982FD6330E00673071 /* Pits.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Pits.png; sourceTree = "<group>"; };
+		345C14992FD6330E00673071 /* Pits.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = Pits.tsx; sourceTree = "<group>"; };
+		345C149A2FD6330E00673071 /* Portals.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Portals.png; sourceTree = "<group>"; };
+		345C149B2FD6330E00673071 /* Portals.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = Portals.tsx; sourceTree = "<group>"; };
+		345C149C2FD6330E00673071 /* Pushers.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Pushers.png; sourceTree = "<group>"; };
+		345C149D2FD6330E00673071 /* Pushers.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = Pushers.tsx; sourceTree = "<group>"; };
+		345C149E2FD6330E00673071 /* Radiation.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Radiation.png; sourceTree = "<group>"; };
+		345C149F2FD6330E00673071 /* Radiation.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = Radiation.tsx; sourceTree = "<group>"; };
+		345C14A02FD6330E00673071 /* Rotating Conveyor Numbers.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Rotating Conveyor Numbers.png"; sourceTree = "<group>"; };
+		345C14A12FD6330E00673071 /* Rotating Conveyor Numbers.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Rotating Conveyor Numbers.tsx"; sourceTree = "<group>"; };
+		345C14A22FD6330E00673071 /* Rotating Room.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Rotating Room.png"; sourceTree = "<group>"; };
+		345C14A32FD6330E00673071 /* Rotating Room.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Rotating Room.tsx"; sourceTree = "<group>"; };
+		345C14A42FD6330E00673071 /* Trapdoor 2x2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Trapdoor 2x2.png"; sourceTree = "<group>"; };
+		345C14A52FD6330E00673071 /* Trapdoor 2x2.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Trapdoor 2x2.tsx"; sourceTree = "<group>"; };
+		345C14A62FD6330E00673071 /* Trapdoor 3x3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Trapdoor 3x3.png"; sourceTree = "<group>"; };
+		345C14A72FD6330E00673071 /* Trapdoor 3x3.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Trapdoor 3x3.tsx"; sourceTree = "<group>"; };
+		345C14A82FD6330E00673071 /* Walls & Forcefields.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Walls & Forcefields.png"; sourceTree = "<group>"; };
+		345C14A92FD6330E00673071 /* Walls & Forcefields.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = "Walls & Forcefields.tsx"; sourceTree = "<group>"; };
+		345C14AA2FD6330E00673071 /* Water.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Water.png; sourceTree = "<group>"; };
+		345C14AB2FD6330E00673071 /* Water.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = Water.tsx; sourceTree = "<group>"; };
+		345C14AD2FD6330E00673071 /* Map01.tmx */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Map01.tmx; sourceTree = "<group>"; };
+		345C14AE2FD6330E00673071 /* untitled.tiled-project */ = {isa = PBXFileReference; lastKnownFileType = text; path = "untitled.tiled-project"; sourceTree = "<group>"; };
+		345C14AF2FD6330E00673071 /* untitled.tiled-session */ = {isa = PBXFileReference; lastKnownFileType = text; path = "untitled.tiled-session"; sourceTree = "<group>"; };
+		345C14E82FD634DD00673071 /* TileMaps */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TileMaps; path = RoboRally/TileMaps; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -15,6 +72,33 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				TileMaps/Map01.tmx,
+				"TileMaps/Roborally Smallrealities Tilesets/Conveyers.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Crushers & Flamers.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Floor Elements.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Fog.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Gears.png",
+				"TileMaps/Roborally Smallrealities Tilesets/ice.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Lasers & Guns.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Ledges.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Magnets & Mirrors.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Molten Metal.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Oil & Goo.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Open Floor.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Padded Walls.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Pistons.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Pits.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Portals.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Pushers.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Radiation.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Rotating Conveyor Numbers.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Rotating Room.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Trapdoor 2x2.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Trapdoor 3x3.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Walls & Forcefields.png",
+				"TileMaps/Roborally Smallrealities Tilesets/Water.png",
+				"TileMaps/untitled.tiled-project",
+				"TileMaps/untitled.tiled-session",
 			);
 			target = 345C12F32FD510F900673071 /* RoboRally */;
 		};
@@ -36,6 +120,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				345C147A2FD62EF600673071 /* SKTiled in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -45,7 +130,9 @@
 		345C12EB2FD510F900673071 = {
 			isa = PBXGroup;
 			children = (
+				345C14E82FD634DD00673071 /* TileMaps */,
 				345C12F62FD510F900673071 /* RoboRally */,
+				345C147B2FD6330E00673071 /* Frameworks */,
 				345C12F52FD510F900673071 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -56,6 +143,81 @@
 				345C12F42FD510F900673071 /* RoboRally.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		345C147B2FD6330E00673071 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				345C14B02FD6330E00673071 /* TileMaps */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		345C14AC2FD6330E00673071 /* Roborally Smallrealities Tilesets */ = {
+			isa = PBXGroup;
+			children = (
+				345C147C2FD6330E00673071 /* Conveyers.png */,
+				345C147D2FD6330E00673071 /* Conveyers.tsx */,
+				345C147E2FD6330E00673071 /* Crushers & Flamers.png */,
+				345C147F2FD6330E00673071 /* Crushers & Flamers.tsx */,
+				345C14802FD6330E00673071 /* Floor Elements.png */,
+				345C14812FD6330E00673071 /* Floor Elements.tsx */,
+				345C14822FD6330E00673071 /* Fog.png */,
+				345C14832FD6330E00673071 /* Fog.tsx */,
+				345C14842FD6330E00673071 /* Gears.png */,
+				345C14852FD6330E00673071 /* Gears.tsx */,
+				345C14862FD6330E00673071 /* ice.png */,
+				345C14872FD6330E00673071 /* ice.tsx */,
+				345C14882FD6330E00673071 /* Lasers & Guns.png */,
+				345C14892FD6330E00673071 /* Lasers & Guns.tsx */,
+				345C148A2FD6330E00673071 /* Ledges.png */,
+				345C148B2FD6330E00673071 /* Ledges.tsx */,
+				345C148C2FD6330E00673071 /* Magnets & Mirrors.png */,
+				345C148D2FD6330E00673071 /* Magnets & Mirrors.tsx */,
+				345C148E2FD6330E00673071 /* Molten Metal.png */,
+				345C148F2FD6330E00673071 /* Molten Metal.tsx */,
+				345C14902FD6330E00673071 /* Oil & Goo.png */,
+				345C14912FD6330E00673071 /* Oil & Goo.tsx */,
+				345C14922FD6330E00673071 /* Open Floor.png */,
+				345C14932FD6330E00673071 /* Open Floor.tsx */,
+				345C14942FD6330E00673071 /* Padded Walls.png */,
+				345C14952FD6330E00673071 /* Padded Walls.tsx */,
+				345C14962FD6330E00673071 /* Pistons.png */,
+				345C14972FD6330E00673071 /* Pistons.tsx */,
+				345C14982FD6330E00673071 /* Pits.png */,
+				345C14992FD6330E00673071 /* Pits.tsx */,
+				345C149A2FD6330E00673071 /* Portals.png */,
+				345C149B2FD6330E00673071 /* Portals.tsx */,
+				345C149C2FD6330E00673071 /* Pushers.png */,
+				345C149D2FD6330E00673071 /* Pushers.tsx */,
+				345C149E2FD6330E00673071 /* Radiation.png */,
+				345C149F2FD6330E00673071 /* Radiation.tsx */,
+				345C14A02FD6330E00673071 /* Rotating Conveyor Numbers.png */,
+				345C14A12FD6330E00673071 /* Rotating Conveyor Numbers.tsx */,
+				345C14A22FD6330E00673071 /* Rotating Room.png */,
+				345C14A32FD6330E00673071 /* Rotating Room.tsx */,
+				345C14A42FD6330E00673071 /* Trapdoor 2x2.png */,
+				345C14A52FD6330E00673071 /* Trapdoor 2x2.tsx */,
+				345C14A62FD6330E00673071 /* Trapdoor 3x3.png */,
+				345C14A72FD6330E00673071 /* Trapdoor 3x3.tsx */,
+				345C14A82FD6330E00673071 /* Walls & Forcefields.png */,
+				345C14A92FD6330E00673071 /* Walls & Forcefields.tsx */,
+				345C14AA2FD6330E00673071 /* Water.png */,
+				345C14AB2FD6330E00673071 /* Water.tsx */,
+			);
+			path = "Roborally Smallrealities Tilesets";
+			sourceTree = "<group>";
+		};
+		345C14B02FD6330E00673071 /* TileMaps */ = {
+			isa = PBXGroup;
+			children = (
+				345C14AC2FD6330E00673071 /* Roborally Smallrealities Tilesets */,
+				345C14AD2FD6330E00673071 /* Map01.tmx */,
+				345C14AE2FD6330E00673071 /* untitled.tiled-project */,
+				345C14AF2FD6330E00673071 /* untitled.tiled-session */,
+			);
+			name = TileMaps;
+			path = RoboRally/TileMaps;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -78,6 +240,7 @@
 			);
 			name = RoboRally;
 			packageProductDependencies = (
+				345C14792FD62EF600673071 /* SKTiled */,
 			);
 			productName = RoboRally;
 			productReference = 345C12F42FD510F900673071 /* RoboRally.app */;
@@ -107,6 +270,9 @@
 			);
 			mainGroup = 345C12EB2FD510F900673071;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				345C14782FD62EF600673071 /* XCRemoteSwiftPackageReference "SKTiled" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 345C12F52FD510F900673071 /* Products */;
 			projectDirPath = "";
@@ -122,6 +288,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				345C14E92FD634DD00673071 /* TileMaps in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -149,10 +316,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RoboRally/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UIStatusBarHidden = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -181,10 +347,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RoboRally/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UIStatusBarHidden = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -255,7 +420,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -313,7 +478,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -345,6 +510,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		345C14782FD62EF600673071 /* XCRemoteSwiftPackageReference "SKTiled" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mpoul1/SKTiled";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		345C14792FD62EF600673071 /* SKTiled */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 345C14782FD62EF600673071 /* XCRemoteSwiftPackageReference "SKTiled" */;
+			productName = SKTiled;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 345C12EC2FD510F900673071 /* Project object */;
 }

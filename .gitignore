@@ -1,0 +1,24 @@
+# Ignore macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Ignore user-specific Xcode settings
+###
+*.xcuserstate
+*.xcuserdatad
+.derivedData
+xcuserdata/
+xcshareddata/
+
+# Ignore build artifacts
+build/
+DerivedData/
+
+# Ignore dependency managers
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacecontents
+
+## App packaging
+*.ipa
+*.dSYM.zip
+*.dSYM
