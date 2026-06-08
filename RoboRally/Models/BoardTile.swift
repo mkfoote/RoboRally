@@ -13,6 +13,22 @@ struct BoardCoordinate: Hashable {
     }
 }
 
+struct GameBoard {
+    let columns: Int
+    let rows: Int
+
+    func clampedCoordinate(_ coordinate: BoardCoordinate) -> BoardCoordinate {
+        BoardCoordinate(
+            x: min(max(coordinate.x, 0), max(columns - 1, 0)),
+            y: min(max(coordinate.y, 0), max(rows - 1, 0))
+        )
+    }
+
+    func isValid(coordinate: BoardCoordinate) -> Bool {
+        (0..<columns).contains(coordinate.x) && (0..<rows).contains(coordinate.y)
+    }
+}
+
 enum BoardTileType {
     case floor
     case wall

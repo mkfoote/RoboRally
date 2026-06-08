@@ -9,6 +9,7 @@ final class BoardManager {
     private var explicitTileSize: CGSize?
     private var tilePositionResolver: ((BoardCoordinate) -> CGPoint)?
     private var coordinateResolver: ((CGPoint) -> BoardCoordinate?)?
+    private var conveyorResolver: ((BoardCoordinate) -> Bool)?
 
     func configureBoard(
         in frame: CGRect,
@@ -16,7 +17,8 @@ final class BoardManager {
         rows: Int,
         tileSize: CGSize? = nil,
         tilePositionResolver: ((BoardCoordinate) -> CGPoint)? = nil,
-        coordinateResolver: ((CGPoint) -> BoardCoordinate?)? = nil
+        coordinateResolver: ((CGPoint) -> BoardCoordinate?)? = nil,
+        conveyorResolver: ((BoardCoordinate) -> Bool)? = nil
     ) {
         self.boardFrame = frame
         self.columns = max(columns, 1)
@@ -24,6 +26,7 @@ final class BoardManager {
         self.explicitTileSize = tileSize
         self.tilePositionResolver = tilePositionResolver
         self.coordinateResolver = coordinateResolver
+        self.conveyorResolver = conveyorResolver
         updateTileSize()
     }
 
@@ -65,6 +68,11 @@ final class BoardManager {
 
     func isValid(coordinate: BoardCoordinate) -> Bool {
         (0..<columns).contains(coordinate.x) && (0..<rows).contains(coordinate.y)
+    }
+
+    func isConveyor(at coordinate: BoardCoordinate) -> Bool {
+        guard isValid(coordinate: coordinate) else { return false }
+        return conveyorResolver?(coordinate) ?? false
     }
 
     private func updateTileSize() {

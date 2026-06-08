@@ -19,11 +19,26 @@ final class RobotNode: SKSpriteNode {
     }
 
     func update(for robot: Robot) {
-        zRotation = robot.direction.angle
+        zRotation = robot.direction.spriteKitAngle
     }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+}
+
+extension Direction {
+    var spriteKitAngle: CGFloat {
+        switch self {
+        case .up:
+            return .pi
+        case .right:
+            return .pi / 2
+        case .down:
+            return 0
+        case .left:
+            return -.pi / 2
+        }
     }
 }

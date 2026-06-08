@@ -21,7 +21,7 @@ extension GameScene {
         )
 
         layoutBoardMap(in: boardFrame)
-        robotController.updateLayout(using: boardManager)
+        robotController.updateLayout(using: boardManager, robot: currentRobot)
 
         let remainingTop = boardFrame.minY - safeInset - 150
         let registerAreaHeight = max(112, size.height * 0.17)
@@ -50,6 +50,7 @@ extension GameScene {
 
     func layoutBoardMap(in boardFrame: CGRect) {
         guard let tilemap else {
+            gameBoard = GameBoard(columns: boardManager.columns, rows: boardManager.rows)
             boardManager.configureBoard(in: boardFrame, columns: boardManager.columns, rows: boardManager.rows)
             return
         }
@@ -58,6 +59,7 @@ extension GameScene {
         let rows = Int(tilemap.size.height)
         let mapPixelSize = tilemap.sizeInPoints
         guard columns > 0, rows > 0, mapPixelSize.width > 0, mapPixelSize.height > 0 else {
+            gameBoard = GameBoard(columns: max(columns, 1), rows: max(rows, 1))
             boardManager.configureBoard(
                 in: boardFrame,
                 columns: columns,
@@ -79,6 +81,7 @@ extension GameScene {
             height: scaledMapSize.height
         )
 
+        gameBoard = GameBoard(columns: columns, rows: rows)
         tilemap.setScale(scale)
         tilemap.position = CGPoint(x: fittedBoardFrame.midX, y: fittedBoardFrame.midY)
 
@@ -94,6 +97,10 @@ extension GameScene {
             coordinateResolver: { [weak self, weak tilemap] point in
                 guard let self, let tilemap else { return nil }
                 return self.boardCoordinate(for: point, in: tilemap, rows: rows, columns: columns)
+            },
+            conveyorResolver: { [weak self, weak tilemap] coordinate in
+                guard let self, let tilemap else { return false }
+                return self.hasConveyor(at: coordinate, in: tilemap, rows: rows)
             }
         )
     }
@@ -122,5 +129,10 @@ extension GameScene {
         }
 
         return BoardCoordinate(x: column, y: rows - tmxRow - 1)
+    }
+
+    private func hasConveyor(at coordinate: BoardCoordinate, in tilemap: SKTilemap, rows: Int) -> Bool {
+        let tmxRow = rows - coordinate.y - 1
+        return tilemap.tileAt(coordinate.x, tmxRow, inLayer: "Conveyers") != nil
     }
 }

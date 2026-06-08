@@ -49,7 +49,7 @@ extension GameScene {
     }
 
     func updateHUD() {
-        let robot = robotController.robot
+        let robot = currentRobot
         statusLabels["health"]?.text = "HEALTH  \(robot.health)"
         statusLabels["lives"]?.text = "LIVES  \(robot.lives)"
         statusLabels["checkpoints"]?.text = "CHECKPOINTS  \(robot.checkpoints)"
@@ -62,10 +62,11 @@ extension GameScene {
         executeLabel.alpha = registerManager.allRegistersAssigned() && gameStateManager.isProgramming ? 1 : 0.65
 
         let activeRegisterText = gameStateManager.activeRegister.map { "R\($0)" } ?? "-"
+        let conveyorText = boardManager.isConveyor(at: robot.coordinate) ? "yes" : "no"
         debugLabel.text = """
         Phase: \(gameStateManager.phase.rawValue)
         Robot: (\(robot.x), \(robot.y)) \(robot.direction.displayName)
-        Active Register: \(activeRegisterText)
+        Active Register: \(activeRegisterText)  Conveyor: \(conveyorText)
         """
     }
 }

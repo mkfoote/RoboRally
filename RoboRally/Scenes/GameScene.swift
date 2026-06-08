@@ -15,12 +15,13 @@ final class GameScene: SKScene {
     let debugLayer = SKNode()
 
     let gameStateManager = GameStateManager()
+    var gameBoard = GameBoard(columns: 12, rows: 12)
     let boardManager = BoardManager()
     let cardManager = CardManager()
     let registerManager = RegisterManager()
-    let robotController = RobotController(
-        robot: Robot(x: 0, y: 0, direction: .up, health: 10, lives: 3, checkpoints: 0)
-    )
+    let gameEngine = GameEngine()
+    let robotController = RobotController()
+    var robot = Robot(x: 0, y: 0, direction: .up, health: 10, lives: 3, checkpoints: 0)
 
     let statusBackground = SKShapeNode()
     var statusLabels: [String: SKLabelNode] = [:]
@@ -32,6 +33,7 @@ final class GameScene: SKScene {
     var currentRegisterHighlight: Int?
     var handAreaFrame: CGRect = .zero
     var tilemap: SKTilemap?
+    var displayedRobot: Robot?
 
     func buildLayers() {
         boardLayer.zPosition = 0
@@ -62,7 +64,7 @@ final class GameScene: SKScene {
             loadBoardMap()
             buildStaticUI()
             beginNewProgrammingRound()
-            robotController.addRobot(to: robotLayer, boardManager: boardManager)
+            robotController.addRobot(to: robotLayer, boardManager: boardManager, robot: currentRobot)
         }
 
         layoutScene(for: size)
@@ -89,5 +91,9 @@ final class GameScene: SKScene {
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
         finalizeTouch(touches.first)
+    }
+
+    var currentRobot: Robot {
+        displayedRobot ?? robot
     }
 }

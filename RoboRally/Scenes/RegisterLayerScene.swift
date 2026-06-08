@@ -103,10 +103,15 @@ extension GameScene {
         syncRegisterNodes()
         updateHUD()
 
+        let execution = gameEngine.resolve(cardType: item.card.type, for: robot, on: gameBoard)
+        displayedRobot = execution.initialRobot
+        robotController.sync(with: execution.initialRobot, boardManager: boardManager)
+
         let registerAction = robotController.action(
-            for: item.card.type,
+            for: execution,
             boardManager: boardManager
-        ) { [weak self] _ in
+        ) { [weak self] robot in
+            self?.displayedRobot = robot
             self?.updateHUD()
         }
 
@@ -114,6 +119,8 @@ extension GameScene {
             registerAction,
             SKAction.run { [weak self] in
                 guard let self else { return }
+                self.robot = execution.finalRobot
+                self.displayedRobot = nil
                 self.boardManager.refreshBoard()
                 self.layoutScene(for: self.size)
                 self.syncRegisterNodes()

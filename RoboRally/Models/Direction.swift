@@ -1,23 +1,8 @@
-import CoreGraphics
-
 enum Direction: CaseIterable {
     case up
     case right
     case down
     case left
-
-    var angle: CGFloat {
-        switch self {
-        case .up:
-            return .pi
-        case .right:
-            return .pi / 2
-        case .down:
-            return 0
-        case .left:
-            return -.pi / 2
-        }
-    }
 
     var delta: BoardCoordinate {
         switch self {
