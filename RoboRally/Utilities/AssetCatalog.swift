@@ -46,37 +46,6 @@ enum AssetCatalog {
         )
     }
 
-    static func registerTexture(size: CGSize) -> SKTexture {
-        filledTexture(
-            size: size,
-            fill: UIColor(red: 0.17, green: 0.22, blue: 0.29, alpha: 1),
-            border: UIColor(red: 0.38, green: 0.46, blue: 0.57, alpha: 1),
-            cornerRadius: min(size.width, size.height) * 0.15
-        )
-    }
-
-    static func handSlotTexture(size: CGSize) -> SKTexture {
-        filledTexture(
-            size: size,
-            fill: UIColor(red: 0.14, green: 0.16, blue: 0.19, alpha: 1),
-            border: UIColor(red: 0.34, green: 0.37, blue: 0.42, alpha: 1),
-            cornerRadius: min(size.width, size.height) * 0.12
-        )
-    }
-
-    static func buttonTexture(size: CGSize, enabled: Bool) -> SKTexture {
-        filledTexture(
-            size: size,
-            fill: enabled
-                ? UIColor(red: 0.16, green: 0.58, blue: 0.31, alpha: 1)
-                : UIColor(red: 0.3, green: 0.32, blue: 0.36, alpha: 1),
-            border: enabled
-                ? UIColor(red: 0.1, green: 0.32, blue: 0.18, alpha: 1)
-                : UIColor(red: 0.18, green: 0.2, blue: 0.23, alpha: 1),
-            cornerRadius: min(size.width, size.height) * 0.25
-        )
-    }
-
     private static func filledTexture(size: CGSize, fill: UIColor, border: UIColor, cornerRadius: CGFloat) -> SKTexture {
         let renderer = UIGraphicsImageRenderer(size: size)
         let image = renderer.image { _ in

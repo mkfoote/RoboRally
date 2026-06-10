@@ -62,8 +62,6 @@
 		345C14AA2FD6330E00673071 /* Water.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Water.png; sourceTree = "<group>"; };
 		345C14AB2FD6330E00673071 /* Water.tsx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.typescript; path = Water.tsx; sourceTree = "<group>"; };
 		345C14AD2FD6330E00673071 /* Map01.tmx */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Map01.tmx; sourceTree = "<group>"; };
-		345C14AE2FD6330E00673071 /* untitled.tiled-project */ = {isa = PBXFileReference; lastKnownFileType = text; path = "untitled.tiled-project"; sourceTree = "<group>"; };
-		345C14AF2FD6330E00673071 /* untitled.tiled-session */ = {isa = PBXFileReference; lastKnownFileType = text; path = "untitled.tiled-session"; sourceTree = "<group>"; };
 		345C14E82FD634DD00673071 /* TileMaps */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TileMaps; path = RoboRally/TileMaps; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -97,8 +95,6 @@
 				"TileMaps/Roborally Smallrealities Tilesets/Trapdoor 3x3.png",
 				"TileMaps/Roborally Smallrealities Tilesets/Walls & Forcefields.png",
 				"TileMaps/Roborally Smallrealities Tilesets/Water.png",
-				"TileMaps/untitled.tiled-project",
-				"TileMaps/untitled.tiled-session",
 			);
 			target = 345C12F32FD510F900673071 /* RoboRally */;
 		};
@@ -213,8 +209,6 @@
 			children = (
 				345C14AC2FD6330E00673071 /* Roborally Smallrealities Tilesets */,
 				345C14AD2FD6330E00673071 /* Map01.tmx */,
-				345C14AE2FD6330E00673071 /* untitled.tiled-project */,
-				345C14AF2FD6330E00673071 /* untitled.tiled-session */,
 			);
 			name = TileMaps;
 			path = RoboRally/TileMaps;

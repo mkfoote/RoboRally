@@ -18,7 +18,7 @@ final class CardNode: SKSpriteNode {
 
     init(card: Card) {
         self.card = card
-        super.init(texture: AssetCatalog.cardTexture(size: CGSize(width: 120, height: 168)), color: .clear, size: CGSize(width: 120, height: 168))
+        super.init(texture: AssetCatalog.cardTexture(size: CGSize(width: 75, height: 80)), color: .clear, size: CGSize(width: 75, height: 80))
         isUserInteractionEnabled = false
         name = "card"
 
@@ -32,14 +32,6 @@ final class CardNode: SKSpriteNode {
         titleLabel.fontColor = UIColor(red: 0.13, green: 0.16, blue: 0.2, alpha: 1)
         addChild(titleLabel)
         setVisualState(.available)
-    }
-
-    func resize(to size: CGSize) {
-        guard self.size != size else { return }
-        self.size = size
-        texture = AssetCatalog.cardTexture(size: size)
-        titleLabel.fontSize = max(11, size.height * 0.13)
-        titleLabel.preferredMaxLayoutWidth = size.width * 0.74
     }
 
     func setVisualState(_ state: VisualState) {

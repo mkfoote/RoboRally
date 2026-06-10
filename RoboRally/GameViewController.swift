@@ -12,17 +12,28 @@ class GameViewController: UIViewController {
     override func loadView() {
         view = SKView(frame: UIScreen.main.bounds)
     }
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        guard let view = self.view as? SKView else { return }
-        let scene = GameScene(size: view.bounds.size)
-        scene.scaleMode = .resizeFill
-        view.presentScene(scene)
-        view.ignoresSiblingOrder = true
-        view.showsFPS = true
-        view.showsNodeCount = true
+        if let view = self.view as! SKView? {
+            let scene = GameScene.loadAuthoredScene()
+            scene.scaleMode = .aspectFill
+            view.presentScene(scene)
+            
+            view.ignoresSiblingOrder = true
+            
+            view.showsFPS = true
+            view.showsNodeCount = true
+        }
+    }
+
+    override var prefersStatusBarHidden: Bool {
+        return false
+    }
+
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        return .lightContent
     }
 
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
@@ -31,9 +42,5 @@ class GameViewController: UIViewController {
         } else {
             return .all
         }
-    }
-
-    override var prefersStatusBarHidden: Bool {
-        return true
     }
 }

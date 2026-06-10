@@ -1,44 +1,19 @@
 import SpriteKit
 
 extension GameScene {
-    func buildRegisterUI() {
-        for register in 1...registerManager.registerCount {
-            let node = RegisterNode(registerNumber: register, size: CGSize(width: 120, height: 74))
+    func bindRegisterUI() {
+        registerNodes.removeAll()
+        registerSlotDefaultStyles.removeAll()
+        for (index, node) in registerSlotAnchorNodes.enumerated() {
+            let register = index + 1
+            guard register <= registerManager.registerCount else { continue }
             registerNodes[register] = node
-            registerLayer.addChild(node)
+            registerSlotDefaultStyles[register] = (node.strokeColor, node.glowWidth)
         }
-
-        executeButton.name = "executeButton"
-        buttonLayer.addChild(executeButton)
-
-        executeLabel.text = "EXECUTE"
-        executeLabel.fontSize = 18
-        executeLabel.fontColor = .white
-        executeLabel.verticalAlignmentMode = .center
-        executeButton.addChild(executeLabel)
     }
 
     func layoutRegisterArea(_ frame: CGRect) {
-        let spacing: CGFloat = 8
-        let buttonWidth: CGFloat = 116
-        let registerWidth = (frame.width - buttonWidth - spacing * 5) / CGFloat(registerManager.registerCount)
-        let registerSize = CGSize(width: registerWidth, height: frame.height * 0.82)
-
-        for register in 1...registerManager.registerCount {
-            guard let node = registerNodes[register] else { continue }
-            let x = frame.minX + CGFloat(register - 1) * (registerWidth + spacing) + registerWidth / 2
-            node.resize(to: registerSize)
-            node.position = CGPoint(x: x, y: frame.midY)
-        }
-
-        let buttonSize = CGSize(width: buttonWidth, height: registerSize.height)
-        executeButton.texture = AssetCatalog.buttonTexture(
-            size: buttonSize,
-            enabled: registerManager.allRegistersAssigned() && gameStateManager.isProgramming
-        )
-        executeButton.size = buttonSize
-        executeButton.position = CGPoint(x: frame.maxX - buttonWidth / 2, y: frame.midY)
-        executeLabel.position = .zero
+        guard !registerSlotAnchorNodes.isEmpty else { return }
 
         syncRegisterNodes()
     }
@@ -48,16 +23,16 @@ extension GameScene {
 
         for register in 1...registerManager.registerCount {
             guard let node = registerNodes[register] else { continue }
-            node.assignedCard = registerManager.assignedCardID(for: register).flatMap { cardsByID[$0] }
+            let assignedCard = registerManager.assignedCardID(for: register).flatMap { cardsByID[$0] }
 
             if gameStateManager.activeRegister == register {
-                node.setVisualState(.active)
+                setRegisterSlot(node, register: register, visualState: .active)
             } else if currentRegisterHighlight == register, gameStateManager.isProgramming {
-                node.setVisualState(.highlighted)
-            } else if node.assignedCard != nil {
-                node.setVisualState(.assigned)
+                setRegisterSlot(node, register: register, visualState: .highlighted)
+            } else if assignedCard != nil {
+                setRegisterSlot(node, register: register, visualState: .assigned)
             } else {
-                node.setVisualState(.empty)
+                setRegisterSlot(node, register: register, visualState: .empty)
             }
         }
 
@@ -65,19 +40,19 @@ extension GameScene {
             guard let node = cardManager.node(for: card.id),
                   let register = card.assignedRegister,
                   let registerNode = registerNodes[register] else { continue }
-            node.resize(to: CGSize(width: registerNode.size.width * 0.9, height: registerNode.size.height * 0.74))
-            node.position = registerNode.position
-            node.zPosition = 0
+            positionCardNode(node, at: registerNode.position, from: registerNode.parent ?? registerBackdropNode)
+            node.zPosition = 50
         }
     }
 
     func updateRegisterHighlights(for point: CGPoint) {
-        currentRegisterHighlight = registerNodes.first(where: { $0.value.contains(point) })?.key
+        currentRegisterHighlight = registerHit(at: point)
         syncRegisterNodes()
     }
 
     func startExecution() {
         guard gameStateManager.isProgramming, registerManager.allRegistersAssigned() else { return }
+        removeAction(forKey: "automaticRegisterExecution")
 
         gameStateManager.startExecutionPhase()
         currentRegisterHighlight = nil
@@ -133,5 +108,52 @@ extension GameScene {
         ])
 
         run(sequenceAction, withKey: "registerExecution")
+    }
+
+    func scheduleAutomaticExecutionIfReady() {
+        guard gameStateManager.isProgramming, registerManager.allRegistersAssigned() else { return }
+        guard action(forKey: "automaticRegisterExecution") == nil else { return }
+
+        run(
+            SKAction.sequence([
+                SKAction.wait(forDuration: 0.7),
+                SKAction.run { [weak self] in
+                    self?.startExecution()
+                }
+            ]),
+            withKey: "automaticRegisterExecution"
+        )
+    }
+
+    private enum RegisterSlotVisualState {
+        case empty
+        case highlighted
+        case assigned
+        case active
+    }
+
+    private func setRegisterSlot(_ node: SKShapeNode, register: Int, visualState: RegisterSlotVisualState) {
+        switch visualState {
+        case .empty:
+            node.alpha = 1
+            if let defaultStyle = registerSlotDefaultStyles[register] {
+                node.strokeColor = defaultStyle.strokeColor
+                node.glowWidth = defaultStyle.glowWidth
+            } else {
+                node.glowWidth = 0
+            }
+        case .highlighted:
+            node.alpha = 1
+            node.glowWidth = 4
+            node.strokeColor = UIColor(red: 0.95, green: 0.78, blue: 0.18, alpha: 1)
+        case .assigned:
+            node.alpha = 1
+            node.glowWidth = 2
+            node.strokeColor = UIColor(red: 0.28, green: 0.62, blue: 0.35, alpha: 1)
+        case .active:
+            node.alpha = 1
+            node.glowWidth = 4
+            node.strokeColor = UIColor(red: 0.18, green: 0.52, blue: 0.95, alpha: 1)
+        }
     }
 }

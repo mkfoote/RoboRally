@@ -53,20 +53,27 @@ final class CardManager {
         cardNodes[cardID]?.card = hand[index]
     }
 
-    func beginDragging(cardNode: CardNode, touchLocation: CGPoint) {
+    func beginDragging(cardNode: CardNode, touchLocation sceneTouchLocation: CGPoint, in scene: SKScene) {
+        guard let parent = cardNode.parent else { return }
+        let parentTouchLocation = parent.convert(sceneTouchLocation, from: scene)
         draggingState = DragState(
             cardID: cardNode.card.id,
-            touchOffset: CGPoint(x: touchLocation.x - cardNode.position.x, y: touchLocation.y - cardNode.position.y)
+            touchOffset: CGPoint(
+                x: parentTouchLocation.x - cardNode.position.x,
+                y: parentTouchLocation.y - cardNode.position.y
+            )
         )
         cardNode.setVisualState(.dragging)
         cardNode.zPosition = 10_000
     }
 
-    func updateDraggingCard(to touchLocation: CGPoint) {
+    func updateDraggingCard(to sceneTouchLocation: CGPoint, in scene: SKScene) {
         guard let draggingState, let cardNode = cardNodes[draggingState.cardID] else { return }
+        guard let parent = cardNode.parent else { return }
+        let parentTouchLocation = parent.convert(sceneTouchLocation, from: scene)
         cardNode.position = CGPoint(
-            x: touchLocation.x - draggingState.touchOffset.x,
-            y: touchLocation.y - draggingState.touchOffset.y
+            x: parentTouchLocation.x - draggingState.touchOffset.x,
+            y: parentTouchLocation.y - draggingState.touchOffset.y
         )
     }
 

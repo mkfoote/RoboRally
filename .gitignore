@@ -7,7 +7,9 @@
 ###
 *.xcuserstate
 *.xcuserdatad
-.derivedData
+.derived/
+.derivedData/
+.swift-cache/
 xcuserdata/
 xcshareddata/
 

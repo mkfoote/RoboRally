@@ -3,41 +3,14 @@ import SKTiled
 
 extension GameScene {
     func layoutScene(for size: CGSize) {
-        let safeInset: CGFloat = 16
-        let boardAreaHeight = size.height * 0.6
-        let boardArea = CGRect(
-            x: safeInset,
-            y: size.height - boardAreaHeight - safeInset,
-            width: size.width - safeInset * 2,
-            height: boardAreaHeight
-        )
-        let boardVerticalOffset: CGFloat = 24
-        let boardDimension = min(boardArea.width, boardArea.height)
-        let boardFrame = CGRect(
-            x: boardArea.midX - boardDimension / 2,
-            y: size.height - safeInset - boardDimension - boardVerticalOffset,
-            width: boardDimension,
-            height: boardDimension
-        )
+        guard didInitializeScene else { return }
 
-        layoutBoardMap(in: boardFrame)
+        layoutBoardBucket()
+        layoutBoardMap(in: boardViewportFrame)
         robotController.updateLayout(using: boardManager, robot: currentRobot)
-
-        let remainingTop = boardFrame.minY - safeInset - 150
-        let registerAreaHeight = max(112, size.height * 0.17)
-        let handAreaHeight = max(124, size.height * 0.16)
-        let statusAreaHeight = max(68, remainingTop - registerAreaHeight - handAreaHeight - safeInset * 2)
-
-        let registerArea = CGRect(x: safeInset, y: safeInset, width: size.width - safeInset * 2, height: registerAreaHeight)
-        let handArea = CGRect(x: safeInset, y: registerArea.maxY + safeInset, width: size.width - safeInset * 2, height: handAreaHeight)
-        let statusArea = CGRect(x: safeInset, y: handArea.maxY + safeInset, width: size.width - safeInset * 2, height: statusAreaHeight)
-        handAreaFrame = handArea
-
-        layoutStatusArea(statusArea)
-        layoutHandArea(handArea)
-        layoutRegisterArea(registerArea)
-
-        debugLabel.position = CGPoint(x: safeInset, y: size.height - safeInset)
+        layoutStatusArea(statusBackdropNode.calculateAccumulatedFrame().insetBy(dx: 14, dy: 12))
+        layoutHandArea(handBackdropNode.calculateAccumulatedFrame())
+        layoutRegisterArea(registerBackdropNode.calculateAccumulatedFrame())
     }
 
     func loadBoardMap() {
@@ -46,6 +19,10 @@ extension GameScene {
 
         tilemap = loadedTilemap
         boardLayer.addChild(loadedTilemap)
+    }
+
+    func layoutBoardBucket() {
+        boardViewportFrame = centeredFrame(for: boardMaskNode.size)
     }
 
     func layoutBoardMap(in boardFrame: CGRect) {
@@ -111,7 +88,7 @@ extension GameScene {
             x: -tilemap.sizeInPoints.width / 2 + (CGFloat(coordinate.x) + 0.5) * tilemap.tileWidth,
             y: tilemap.sizeInPoints.height / 2 - (CGFloat(tmxRow) + 0.5) * tilemap.tileHeight
         )
-        return tilemap.convert(localPoint, to: self)
+        return tilemap.convert(localPoint, to: boardContentNode)
     }
 
     private func boardCoordinate(

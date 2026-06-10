@@ -5,15 +5,11 @@ extension GameScene {
         guard let touch = touches.first else { return }
         let location = touch.location(in: self)
 
-        if gameStateManager.isProgramming, executeButton.contains(location), registerManager.allRegistersAssigned() {
-            startExecution()
-            return
-        }
-
         guard gameStateManager.isProgramming else { return }
         guard let cardNode = cardManager.cardNode(at: location, in: self) else { return }
 
-        cardManager.beginDragging(cardNode: cardNode, touchLocation: location)
+        removeAction(forKey: "automaticRegisterExecution")
+        cardManager.beginDragging(cardNode: cardNode, touchLocation: location, in: self)
         if let cardID = cardManager.draggingState?.cardID {
             registerManager.clearCard(cardID)
             cardManager.updateCardAssignment(cardID: cardID, register: nil)
@@ -28,14 +24,14 @@ extension GameScene {
               let touch = touches.first,
               cardManager.draggingState != nil else { return }
         let location = touch.location(in: self)
-        cardManager.updateDraggingCard(to: location)
+        cardManager.updateDraggingCard(to: location, in: self)
         updateRegisterHighlights(for: location)
     }
 
     func finalizeTouch(_ touch: UITouch?) {
         guard gameStateManager.isProgramming, let dragState = cardManager.endDragging() else { return }
         let point = touch?.location(in: self) ?? .zero
-        let targetRegister = registerNodes.first(where: { $0.value.contains(point) })?.key
+        let targetRegister = registerHit(at: point)
 
         if let targetRegister {
             registerManager.assign(cardID: dragState.cardID, to: targetRegister)
@@ -50,5 +46,6 @@ extension GameScene {
         redrawHandArea()
         syncRegisterNodes()
         updateHUD()
+        scheduleAutomaticExecutionIfReady()
     }
 }
