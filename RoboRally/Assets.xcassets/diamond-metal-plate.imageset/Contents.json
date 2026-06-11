@@ -1,11 +1,12 @@
 {
   "images" : [
     {
-      "filename" : "diamond-metal-plate.png",
+      "filename" : "diamond-melat-plate.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
+      "filename" : "diamond-metal-plate-lg.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

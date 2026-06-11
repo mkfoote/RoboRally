@@ -1,0 +1,50 @@
+{
+    "activeFile": "",
+    "expandedProjectPaths": [
+    ],
+    "file.lastUsedOpenFilter": "All Files (*)",
+    "fileStates": {
+        "Conveyers.tsx": {
+            "scaleInDock": 1
+        },
+        "Floor Elements.tsx": {
+            "scaleInDock": 1
+        },
+        "Map01.tmx": {
+            "scale": 0.28,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1778.5714285714287,
+                "y": 1473.2142857142858
+            }
+        },
+        "Open Floor.tsx": {
+            "scaleInDock": 1
+        },
+        "Roborally Smallrealities Tilesets/Conveyers.tsx": {
+            "scaleInDock": 1
+        },
+        "Roborally Smallrealities Tilesets/Floor Elements.tsx": {
+            "scaleInDock": 1
+        },
+        "Roborally Smallrealities Tilesets/Open Floor.tsx": {
+            "scaleInDock": 1
+        },
+        "TileSets/Conveyers.tsx": {
+            "scaleInDock": 1
+        },
+        "TileSets/Floor Elements.tsx": {
+            "scaleInDock": 1
+        },
+        "TileSets/Open Floor.tsx": {
+            "scaleInDock": 1
+        }
+    },
+    "last.externalTilesetPath": "/Users/matthew/RoboRally/TileMaps/TileSets",
+    "openFiles": [
+    ],
+    "project": "untitled.tiled-project",
+    "recentFiles": [
+        "Map01.tmx"
+    ]
+}

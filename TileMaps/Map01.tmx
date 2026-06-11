@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="12" height="12" tilewidth="300" tileheight="300" infinite="0" nextlayerid="4" nextobjectid="1">
- <tileset firstgid="1" source="Roborally Smallrealities Tilesets/Open Floor.tsx"/>
- <tileset firstgid="31" source="Roborally Smallrealities Tilesets/Conveyers.tsx"/>
- <tileset firstgid="79" source="Roborally Smallrealities Tilesets/Floor Elements.tsx"/>
+ <tileset firstgid="1" source="TileSets/Open Floor.tsx"/>
+ <tileset firstgid="31" source="TileSets/Conveyers.tsx"/>
+ <tileset firstgid="79" source="TileSets/Floor Elements.tsx"/>
  <layer id="1" name="Main Board" width="12" height="12">
   <data encoding="base64" compression="zlib">
    eJxjZGBgYAJiZiBmAWJWIGYDYsZR8VFxIsQBNr4B+Q==

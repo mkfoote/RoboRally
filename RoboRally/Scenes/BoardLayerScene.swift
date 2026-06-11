@@ -15,10 +15,11 @@ extension GameScene {
 
     func loadBoardMap() {
         guard tilemap == nil else { return }
-        guard let loadedTilemap = SKTilemap.load(tmxFile: "Map01.tmx", inDirectory: "TileMaps") else { return }
-
-        tilemap = loadedTilemap
-        boardLayer.addChild(loadedTilemap)
+        
+            guard let loadedTilemap = SKTilemap.load(tmxFile: "Map01.tmx", inDirectory: "TileMaps") else { return }
+            
+            tilemap = loadedTilemap
+            boardLayer.addChild(loadedTilemap)
     }
 
     func layoutBoardBucket() {
@@ -46,9 +47,12 @@ extension GameScene {
         }
 
         let scale = min(
-            boardFrame.width / mapPixelSize.width,
-            boardFrame.height / mapPixelSize.height
+            (boardFrame.width / mapPixelSize.width),
+            (boardFrame.height / mapPixelSize.height)
         )
+        print(boardFrame.width / mapPixelSize.width)
+        print(boardFrame.height / mapPixelSize.height)
+
         let scaledMapSize = CGSize(width: mapPixelSize.width * scale, height: mapPixelSize.height * scale)
         let scaledTileSize = CGSize(width: tilemap.tileWidth * scale, height: tilemap.tileHeight * scale)
         let fittedBoardFrame = CGRect(
@@ -60,6 +64,7 @@ extension GameScene {
 
         gameBoard = GameBoard(columns: columns, rows: rows)
         tilemap.setScale(scale)
+        tilemap.shouldEnableEffects = false
         tilemap.position = CGPoint(x: fittedBoardFrame.midX, y: fittedBoardFrame.midY)
 
         boardManager.configureBoard(
@@ -80,6 +85,14 @@ extension GameScene {
                 return self.hasConveyor(at: coordinate, in: tilemap, rows: rows)
             }
         )
+        
+        print("tilemap.size =", tilemap.size)
+        print("tilemap.sizeInPoints =", tilemap.sizeInPoints)
+        print("tilemap.tileWidth =", tilemap.tileWidth)
+        print("tilemap.tileHeight =", tilemap.tileHeight)
+        
+        print("frame:", tilemap.frame)
+        print("accum:", tilemap.calculateAccumulatedFrame())
     }
 
     private func boardPosition(for coordinate: BoardCoordinate, in tilemap: SKTilemap, rows: Int) -> CGPoint {
