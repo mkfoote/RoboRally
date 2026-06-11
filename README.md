@@ -19,6 +19,7 @@ The project currently includes:
 - ⚠️ Resolve walls, hazards, conveyors, and other board effects from tile metadata
 - ⚠️ Add damage, respawn, and checkpoint progression rules
 - ⚠️ Support multiple robots and turn order
+- ⚠️ Add online state server to support multi-client
 - 📝 Introduce tests around card resolution and board-coordinate rules
 
 ## Tech Stack
