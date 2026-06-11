@@ -1,6 +1,9 @@
 {
-    "activeFile": "",
+    "activeFile": "TileSets/Conveyers.tsx",
     "expandedProjectPaths": [
+        ".",
+        "TileSets",
+        "Roborally Smallrealities Tilesets"
     ],
     "file.lastUsedOpenFilter": "All Files (*)",
     "fileStates": {
@@ -31,7 +34,8 @@
             "scaleInDock": 1
         },
         "TileSets/Conveyers.tsx": {
-            "scaleInDock": 1
+            "scaleInDock": 1,
+            "scaleInEditor": 1
         },
         "TileSets/Floor Elements.tsx": {
             "scaleInDock": 1
@@ -42,9 +46,11 @@
     },
     "last.externalTilesetPath": "/Users/matthew/RoboRally/TileMaps/TileSets",
     "openFiles": [
+        "TileSets/Conveyers.tsx"
     ],
     "project": "untitled.tiled-project",
     "recentFiles": [
+        "TileSets/Conveyers.tsx",
         "Map01.tmx"
     ]
 }

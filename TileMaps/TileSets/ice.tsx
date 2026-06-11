@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.4" tiledversion="1.4.2" name="ice" tilewidth="300" tileheight="300" tilecount="12" columns="4">
- <image source="ice.png" width="1200" height="900"/>
+<?xml version='1.0' encoding='utf-8'?>
+<tileset version="1.4" tiledversion="1.4.2" name="ice" tilewidth="64" tileheight="64" tilecount="12" columns="4">
+ <image source="ice.png" width="256" height="192" />
 </tileset>

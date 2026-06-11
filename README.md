@@ -15,7 +15,7 @@ The project currently includes:
 
 ## TODO:
 
-- ‼️ Loading the tilemap causes the GPU to render 1GB of textures
+- ~~‼️ Loading the tilemap causes the GPU to render 1GB of textures~~ Should be fixed
 - ⚠️ Resolve walls, hazards, conveyors, and other board effects from tile metadata
 - ⚠️ Add damage, respawn, and checkpoint progression rules
 - ⚠️ Support multiple robots and turn order
